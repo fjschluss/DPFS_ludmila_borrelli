@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+
+  <!-- Hoja de papel / ficha -->
+  <rect x="8" y="4" width="26" height="34" rx="1" stroke="#2C2C2A" stroke-width="1.5" fill="#F1EFE8"/>
+
+  <!-- Doblez esquina superior derecha -->
+  <path d="M28 4 L34 10 L28 10 Z" fill="#E0DDD6" stroke="#2C2C2A" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Líneas de contenido -->
+  <line x1="13" y1="17" x2="28" y2="17" stroke="#9A9890" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="13" y1="22" x2="28" y2="22" stroke="#9A9890" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="13" y1="27" x2="22" y2="27" stroke="#9A9890" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Acento superior — línea terracota -->
+  <line x1="13" y1="12" x2="28" y2="12" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Escuadra pequeña -->
+  <path d="M32 28 L32 44 L40 44" stroke="#D85A30" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="32" y1="28" x2="40" y2="28" stroke="#2C2C2A" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

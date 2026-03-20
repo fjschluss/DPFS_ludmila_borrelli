@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+
+  <!-- Fondo Carbón -->
+  <rect width="16" height="16" fill="#2C2C2A"/>
+
+  <!-- L — Blanco -->
+  <text
+    x="0"
+    y="13"
+    font-family="Georgia, serif"
+    font-size="13"
+    font-weight="300"
+    fill="#FAFAF8"
+  >L</text>
+
+  <!-- B — Terracota -->
+  <text
+    x="8"
+    y="13"
+    font-family="Georgia, serif"
+    font-size="13"
+    font-weight="300"
+    fill="#D85A30"
+  >B</text>
+</svg>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remera básica oversized — LuBo</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    /* LAYOUT PRODUCTO */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* GALERÍA */
+    .gallery {
+      padding: 48px;
+      background: var(--cream);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .gallery-main {
+      aspect-ratio: 4/3;
+      background: var(--border);
+      border: 1.5px dashed var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 13px;
+      flex: 1;
+    }
+    .gallery-thumbs { display: flex; gap: 10px; }
+    .gallery-thumb {
+      width: 76px; height: 76px; flex-shrink: 0;
+      background: var(--border);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--muted);
+      transition: border-color .2s;
+    }
+    .gallery-thumb.active { border-color: var(--carbon); }
+    .gallery-thumb:hover { border-color: var(--terracota); }
+
+    /* INFO PANEL */
+    .product-info {
+      padding: 48px 56px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 44px; font-weight: 300;
+      line-height: 1.1;
+    }
+    .product-title em { font-style: italic; color: var(--terracota); }
+    .product-meta { display: flex; flex-direction: column; gap: 7px; }
+    .product-meta-row { display: flex; gap: 8px; font-size: 13px; color: var(--muted); }
+    .product-meta-row strong { color: var(--carbon); min-width: 80px; }
+    .price-block {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .price-main {
+      font-family: var(--font-display);
+      font-size: 42px; font-weight: 300;
+    }
+    .price-note { font-size: 12px; color: var(--muted); }
+    .product-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+    .includes-title {
+      font-size: 11px; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .includes-list { display: flex; flex-direction: column; gap: 8px; }
+    .includes-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .includes-item::before {
+      content: ''; width: 14px; height: 14px; flex-shrink: 0;
+      border: 1px solid var(--terracota); border-radius: 50%;
+    }
+    .add-to-cart {
+      width: 100%; padding: 16px;
+      background: var(--carbon); color: var(--warm-white);
+      border: none; cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+      transition: background .2s;
+    }
+    .add-to-cart:hover { background: var(--terracota); }
+    .guarantees {
+      display: flex; gap: 24px; flex-wrap: wrap;
+    }
+    .guarantee-item { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+    .guarantee-item strong { color: var(--carbon); margin-bottom: 2px; font-size: 13px; }
+
+    /* TABS */
+    .detail-section { padding: 64px 48px; border-top: 1px solid var(--border); }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .tab {
+      padding: 12px 24px; font-size: 12px; letter-spacing: .06em;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      color: var(--muted); transition: color .2s, border-color .2s;
+    }
+    .tab.active { border-bottom-color: var(--carbon); color: var(--carbon); }
+    .tab:hover { color: var(--carbon); }
+    .tab-content { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .spec-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
+    .spec-table td { padding: 11px 0; }
+    .spec-table td:first-child { color: var(--muted); width: 150px; }
+    .preview-block {
+      background: var(--cream); padding: 24px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 280px; border: 1.5px dashed var(--border);
+      color: var(--muted); font-size: 12px;
+    }
+
+    /* RELACIONADOS */
+    .related { background: var(--cream); padding: 64px 48px; }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--warm-white); text-decoration: none; display: block; }
+    .related-img {
+      aspect-ratio: 4/3; background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 11px;
+    }
+    .related-info { padding: 10px 12px; }
+    .related-name { font-family: var(--font-display); font-size: 16px; margin-bottom: 4px; }
+    .related-price { font-size: 12px; color: var(--terracota); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .product-layout { grid-template-columns: 1fr; }
+      .gallery { padding: 28px 20px; }
+      .product-info { padding: 32px 20px; }
+      .product-title { font-size: 34px; }
+      .tab-content { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+      .detail-section { padding: 40px 20px; }
+      .related { padding: 40px 20px; }
+    }
+    @media (max-width: 480px) {
+      .related-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Lu<span>Bo</span></a>
+    <div class="nav-links">
+      <a href="productDetail.html">Fichas Técnicas</a>
+      <a href="productDetail.html">Moldes</a>
+      <a href="productDetail.html">Diseños</a>
+      <a href="productDetail.html">Plantillas</a>
+    </div>
+    <div class="nav-actions">
+      <a href="productCart.html" class="nav-cart">🛒 <span class="cart-badge">1</span></a>
+      <a href="login.html" class="btn btn-ghost">Ingresar</a>
+      <a href="register.html" class="btn btn-primary">Registrarse</a>
+    </div>
+    <div class="nav-mobile-toggle">☰</div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Fichas Técnicas</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Remera básica oversized</span>
+  </div>
+
+  <!-- PRODUCTO -->
+  <div class="product-layout">
+    <div class="gallery">
+      <div class="gallery-main">preview principal del producto</div>
+      <div class="gallery-thumbs">
+        <div class="gallery-thumb active">1</div>
+        <div class="gallery-thumb">2</div>
+        <div class="gallery-thumb">3</div>
+        <div class="gallery-thumb">4</div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <div class="badge-row">
+        <span class="badge badge-dark">Ficha Técnica</span>
+        <span class="badge badge-outline">PDF + AI</span>
+        <span class="badge badge-outline">Descarga inmediata</span>
+      </div>
+
+      <h1 class="product-title">Remera básica<br><em>oversized</em></h1>
+
+      <div class="product-meta">
+        <div class="product-meta-row"><strong>Autor:</strong> Ludmila Borrelli</div>
+        <div class="product-meta-row"><strong>Formatos:</strong> PDF · Adobe Illustrator (.ai)</div>
+        <div class="product-meta-row"><strong>Talles:</strong> XS — XXL</div>
+        <div class="product-meta-row"><strong>Licencia:</strong> Uso comercial permitido</div>
+      </div>
+
+      <div class="price-block">
+        <div class="price-main">$4.500</div>
+        <span class="price-note">ARS · IVA incluido</span>
+      </div>
+
+      <p class="product-desc">
+        Ficha técnica completa de remera oversized con todos los detalles constructivos,
+        vistas frontal y dorsal, especificaciones de costuras y tabla de talles lista para
+        enviar a tu taller o fabricante.
+      </p>
+
+      <div>
+        <div class="includes-title">Incluye</div>
+        <div class="includes-list">
+          <div class="includes-item">Vista frontal y dorsal de la prenda</div>
+          <div class="includes-item">Tabla de medidas talles XS–XXL</div>
+          <div class="includes-item">Detalles de construcción y costuras</div>
+          <div class="includes-item">Especificaciones de avíos</div>
+          <div class="includes-item">Archivo editable en Adobe Illustrator</div>
+        </div>
+      </div>
+
+      <button class="add-to-cart" onclick="window.location.href='productCart.html'">
+        Agregar al carrito
+      </button>
+
+      <div class="guarantees">
+        <div class="guarantee-item"><strong>Descarga inmediata</strong>Recibís el archivo al pagar</div>
+        <div class="guarantee-item"><strong>Soporte</strong>Consultas por email</div>
+        <div class="guarantee-item"><strong>Licencia comercial</strong>Podés usarlo en tu marca</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <section class="detail-section">
+    <div class="tabs">
+      <div class="tab active">Especificaciones</div>
+      <div class="tab">Vista previa</div>
+      <div class="tab">Preguntas frecuentes</div>
+    </div>
+    <div class="tab-content">
+      <table class="spec-table">
+        <tr><td>Tipo</td><td>Ficha técnica de indumentaria</td></tr>
+        <tr><td>Formatos</td><td>PDF, Adobe Illustrator .ai</td></tr>
+        <tr><td>Talles</td><td>XS, S, M, L, XL, XXL</td></tr>
+        <tr><td>Idioma</td><td>Español</td></tr>
+        <tr><td>Última actualización</td><td>Noviembre 2024</td></tr>
+        <tr><td>Licencia</td><td>Uso comercial — 1 marca</td></tr>
+        <tr><td>Versión</td><td>2.1</td></tr>
+      </table>
+      <div class="preview-block">vista previa del documento<br><small>(preview watermarked)</small></div>
+    </div>
+  </section>
+
+  <!-- RELACIONADOS -->
+  <section class="related">
+    <h2 class="section-title">También te puede interesar</h2>
+    <div class="related-grid">
+      <a href="productDetail.html" class="related-card">
+        <div class="related-img">preview</div>
+        <div class="related-info">
+          <div class="related-name">Campera bomber</div>
+          <div class="related-price">$7.200</div>
+        </div>
+      </a>
+      <a href="productDetail.html" class="related-card">
+        <div class="related-img">preview</div>
+        <div class="related-info">
+          <div class="related-name">Pantalón wide leg</div>
+          <div class="related-price">$5.800</div>
+        </div>
+      </a>
+      <a href="productDetail.html" class="related-card">
+        <div class="related-img">preview</div>
+        <div class="related-info">
+          <div class="related-name">Vestido midi</div>
+          <div class="related-price">$6.400</div>
+        </div>
+      </a>
+      <a href="productDetail.html" class="related-card">
+        <div class="related-img">preview</div>
+        <div class="related-info">
+          <div class="related-name">Pack 5 fichas básicos</div>
+          <div class="related-price">$18.000</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Lu<span>Bo</span></div>
+        <p class="footer-desc">Marketplace de recursos digitales para diseñadores de indumentaria. Creado por Ludmila Borrelli.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Catálogo</div>
+        <a href="#">Fichas Técnicas</a><a href="#">Moldes</a><a href="#">Diseños</a><a href="#">Plantillas</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Ayuda</div>
+        <a href="#">Cómo comprar</a><a href="#">Licencias</a><a href="#">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">LuBo</div>
+        <a href="#">Sobre Ludmila</a><a href="#">Instagram</a><a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 LuBo. Todos los derechos reservados.</span>
+      <span>Términos · Privacidad</span>
+    </div>
+  </footer>
+
+</body>
+</html>

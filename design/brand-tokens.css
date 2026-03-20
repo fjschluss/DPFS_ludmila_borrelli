@@ -1,0 +1,170 @@
+/*
+ * ============================================================
+ *  LuBo — Brand Tokens
+ *  Todos los valores canónicos de la identidad visual
+ *  Usar este archivo como referencia en el proyecto
+ * ============================================================
+ */
+
+:root {
+
+  /* ── PALETA DE COLORES ──────────────────────────────────── */
+
+  /* Primarios */
+  --color-carbon:      #2C2C2A;  /* Carbón        — color dominante, textos, fondos oscuros */
+  --color-terracota:   #D85A30;  /* Terracota     — acento, CTAs, hovers, precios */
+  --color-warm-white:  #FAFAF8;  /* Warm White    — fondo principal */
+  --color-cream:       #F1EFE8;  /* Cream         — fondo secundario, cards, secciones */
+
+  /* Secundarios */
+  --color-muted:       #9A9890;  /* Muted         — textos secundarios, placeholders */
+  --color-border:      #E0DDD6;  /* Border        — bordes, divisores */
+
+  /* Semánticos */
+  --color-error:       #C0392B;  /* Error         — validaciones, alertas */
+  --color-success:     #1D9E75;  /* Success       — confirmaciones */
+
+  /* ── TIPOGRAFÍAS ────────────────────────────────────────── */
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  /* Uso: títulos h1–h3, logo, precios, nombres de productos */
+  /* Peso: 300 (light) para tamaños grandes, 400 para cuerpo serif */
+
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+  /* Uso: cuerpo, nav, botones, labels, UI en general */
+  /* Pesos: 300 (light), 400 (regular), 500 (medium) */
+
+  /* ── ESCALA TIPOGRÁFICA ─────────────────────────────────── */
+
+  --text-display-xl:  72px;   /* Hero headline */
+  --text-display-lg:  56px;   /* Títulos de sección hero */
+  --text-display-md:  42px;   /* Títulos principales */
+  --text-display-sm:  32px;   /* Subtítulos */
+  --text-display-xs:  24px;   /* Títulos de card */
+  --text-body-lg:     16px;   /* Cuerpo grande */
+  --text-body:        14px;   /* Cuerpo estándar */
+  --text-body-sm:     13px;   /* Cuerpo pequeño */
+  --text-caption:     11px;   /* Etiquetas, badges */
+  --text-overline:    10px;   /* Eyebrows en uppercase */
+
+  /* ── LETTER SPACING ─────────────────────────────────────── */
+
+  --tracking-display: 0.06em;  /* Wordmark, títulos serif */
+  --tracking-overline: 0.18em; /* Eyebrows en caps */
+  --tracking-badge:    0.10em; /* Badges y etiquetas */
+  --tracking-nav:      0.04em; /* Links de navegación */
+  --tracking-btn:      0.10em; /* Botones */
+
+  /* ── BORDES Y RADIOS ────────────────────────────────────── */
+
+  --border-width:      1px;
+  --border-style:      solid;
+  --border-color:      #E0DDD6;
+
+  --radius-none:       0px;    /* Estilo editorial — preferido */
+  --radius-sm:         2px;    /* Casi recto */
+  --radius-md:         4px;    /* Inputs, cards discretas */
+  --radius-full:       9999px; /* Pills */
+
+  /* ── ESPACIADO ──────────────────────────────────────────── */
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+  /* ── TRANSICIONES ───────────────────────────────────────── */
+
+  --transition-fast:   0.15s ease;
+  --transition-base:   0.20s ease;
+  --transition-slow:   0.40s ease;
+
+  /* ── Z-INDEX ────────────────────────────────────────────── */
+
+  --z-base:     1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-modal:    300;
+  --z-toast:    400;
+}
+
+
+/*
+ * ============================================================
+ *  USO DEL LOGO
+ * ============================================================
+ *
+ *  logo-light.svg        → fondo claro (warm-white, cream)
+ *  logo-dark.svg         → fondo oscuro (carbon)
+ *  logo-minimal.svg      → versión sin subtítulo, navbar
+ *  logo-monogram.svg     → avatar, icono app, fondo oscuro
+ *  logo-monogram-light.svg → avatar, icono app, fondo claro
+ *
+ *  Tamaño mínimo del wordmark: 120px de ancho
+ *  Espacio de protección: igual al alto de la L en todos los lados
+ *
+ *
+ * ============================================================
+ *  ICONOS DE CATEGORÍA
+ * ============================================================
+ *
+ *  icon-ficha-tecnica.svg  → Fichas Técnicas
+ *  icon-molde-patron.svg   → Moldes & Patrones
+ *  icon-diseno-boceto.svg  → Diseños & Bocetos
+ *  icon-plantilla.svg      → Plantillas
+ *
+ *  Tamaño recomendado: 48×48px en cards, 32×32px en listas
+ *
+ *
+ * ============================================================
+ *  ICONOS DE UI  (24×24px)
+ * ============================================================
+ *
+ *  ui-cart.svg          → carrito de compras
+ *  ui-user.svg          → perfil de usuario
+ *  ui-download.svg      → descarga
+ *  ui-search.svg        → búsqueda
+ *  ui-heart.svg         → favorito (vacío)
+ *  ui-heart-filled.svg  → favorito (activo)
+ *  ui-menu.svg          → menú hamburguesa
+ *  ui-close.svg         → cerrar / X
+ *  ui-check.svg         → éxito / check
+ *  ui-arrow-right.svg   → navegación adelante
+ *  ui-arrow-left.svg    → navegación atrás
+ *  ui-star.svg          → destacado (vacío)
+ *  ui-star-filled.svg   → destacado (activo)
+ *  ui-lock.svg          → seguridad / pago seguro
+ *  ui-edit.svg          → editar
+ *  ui-trash.svg         → eliminar
+ *  ui-tag.svg           → precio / etiqueta
+ *  ui-image.svg         → placeholder de imagen
+ *  ui-file.svg          → archivo / documento
+ *
+ *
+ * ============================================================
+ *  BADGES
+ * ============================================================
+ *
+ *  badge-licencia.svg   → "LICENCIA COMERCIAL" (180×32px)
+ *  badge-descarga.svg   → "DESCARGA INMEDIATA" (180×32px)
+ *
+ *
+ * ============================================================
+ *  OPEN GRAPH
+ * ============================================================
+ *
+ *  og/og-image.svg      → 1200×630px para redes sociales
+ *
+ *  Uso en HTML:
+ *  <meta property="og:image" content="/og/og-image.png">
+ *  (Convertir a PNG con Inkscape o Squoosh antes de subir)
+ *
+ * ============================================================
+ */

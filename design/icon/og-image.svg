@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+
+  <!-- Fondo Carbón -->
+  <rect width="1200" height="630" fill="#2C2C2A"/>
+
+  <!-- Banda cream decorativa diagonal -->
+  <polygon points="0,630 0,420 200,630" fill="#F1EFE8" opacity="0.06"/>
+  <polygon points="1200,0 1000,0 1200,200" fill="#F1EFE8" opacity="0.06"/>
+
+  <!-- Línea terracota lateral izquierda -->
+  <rect x="0" y="0" width="6" height="630" fill="#D85A30"/>
+
+  <!-- Línea terracota lateral derecha -->
+  <rect x="1194" y="0" width="6" height="630" fill="#D85A30"/>
+
+  <!-- Wordmark centrado grande -->
+  <!-- Lu — Warm White -->
+  <text
+    x="200"
+    y="390"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="320"
+    font-weight="300"
+    letter-spacing="20"
+    fill="#FAFAF8"
+    opacity="0.95"
+  >Lu</text>
+
+  <!-- Bo — Terracota -->
+  <text
+    x="600"
+    y="390"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="320"
+    font-weight="300"
+    letter-spacing="20"
+    fill="#D85A30"
+  >Bo</text>
+
+  <!-- Línea divisoria -->
+  <line x1="80" y1="430" x2="1120" y2="430" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Subtítulo -->
+  <text
+    x="80"
+    y="480"
+    font-family="'DM Sans', 'Helvetica Neue', sans-serif"
+    font-size="22"
+    font-weight="300"
+    letter-spacing="8"
+    fill="rgba(255,255,255,0.45)"
+  >DISEÑO DE INDUMENTARIA · RECURSOS DIGITALES PROFESIONALES</text>
+
+  <!-- URL -->
+  <text
+    x="80"
+    y="580"
+    font-family="'DM Sans', 'Helvetica Neue', sans-serif"
+    font-size="16"
+    font-weight="300"
+    letter-spacing="4"
+    fill="rgba(255,255,255,0.25)"
+  >ludmilaborrelli.com</text>
+
+  <!-- Punto decorativo Terracota -->
+  <circle cx="1120" cy="570" r="8" fill="#D85A30"/>
+</svg>

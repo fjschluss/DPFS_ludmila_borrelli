@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — LuBo</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    body { min-height: 100vh; }
+
+    .page-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* PANEL VISUAL */
+    .visual-panel {
+      background: var(--carbon);
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      position: sticky; top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .visual-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .visual-bg-ph {
+      width: 100%; height: 100%;
+      border: 1px dashed rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.1); font-size: 12px;
+    }
+    .visual-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      height: 100%;
+    }
+    .v-logo {
+      font-family: var(--font-display);
+      font-size: 30px; font-weight: 300;
+      letter-spacing: .14em; color: white;
+    }
+    .v-logo span { color: var(--terracota); }
+    .v-main {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; gap: 28px;
+    }
+    .v-tagline {
+      font-family: var(--font-display);
+      font-size: 52px; font-weight: 300;
+      color: white; line-height: 1.05;
+    }
+    .v-tagline em { font-style: italic; color: var(--terracota); }
+    .v-caption {
+      font-size: 13px; color: rgba(255,255,255,.45);
+      line-height: 1.75; max-width: 320px;
+    }
+    .v-recent-label {
+      font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(255,255,255,.3);
+      margin-bottom: 10px;
+    }
+    .v-recent-thumbs { display: flex; gap: 8px; }
+    .v-thumb {
+      width: 58px; height: 58px;
+      background: rgba(255,255,255,.07);
+      border: 1px dashed rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: rgba(255,255,255,.25);
+    }
+    .v-footer { font-size: 11px; color: rgba(255,255,255,.2); }
+
+    /* PANEL FORMULARIO */
+    .login-panel {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 64px 72px;
+    }
+    .login-box { width: 100%; max-width: 420px; }
+    .form-eyebrow {
+      font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--terracota); margin-bottom: 12px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 40px; font-weight: 300;
+      line-height: 1.1; margin-bottom: 8px;
+    }
+    .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+    .form-sub a { color: var(--terracota); }
+
+    /* PASSWORD ROW */
+    .password-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .forgot-link { font-size: 11px; color: var(--terracota); }
+    .forgot-link:hover { text-decoration: underline; }
+
+    /* SOCIAL */
+    .social-btn {
+      width: 100%; padding: 12px; border: 1px solid var(--border);
+      background: none; font-family: var(--font-body); font-size: 12px;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+      color: var(--carbon); letter-spacing: .04em;
+      transition: border-color .2s;
+    }
+    .social-btn:hover { border-color: var(--carbon); }
+
+    /* REGISTER CTA */
+    .register-cta {
+      margin-top: 32px; text-align: center;
+      padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .register-cta p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .register-cta a {
+      display: inline-block; padding: 11px 32px;
+      border: 1px solid var(--carbon); font-size: 12px;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--carbon); transition: background .2s, color .2s;
+    }
+    .register-cta a:hover { background: var(--carbon); color: var(--warm-white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page-split { grid-template-columns: 1fr; }
+      .visual-panel { display: none; }
+      .login-panel { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-split">
+
+    <!-- PANEL VISUAL -->
+    <div class="visual-panel">
+      <div class="visual-bg">
+        <div class="visual-bg-ph">imagen de fondo (fashion editorial)</div>
+      </div>
+      <div class="visual-content">
+        <a href="index.html" class="v-logo">Lu<span>Bo</span></a>
+        <div class="v-main">
+          <div class="v-tagline">Bienvenida<br>de <em>vuelta</em></div>
+          <p class="v-caption">Tus recursos, tus compras y tus descargas te esperan en tu cuenta.</p>
+          <div>
+            <div class="v-recent-label">Tus últimas compras</div>
+            <div class="v-recent-thumbs">
+              <div class="v-thumb">1</div>
+              <div class="v-thumb">2</div>
+              <div class="v-thumb">3</div>
+              <div class="v-thumb" style="opacity:.4">+</div>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer">© 2025 LuBo — Ludmila Borrelli</div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="login-panel">
+      <div class="login-box">
+        <div class="form-eyebrow">Acceso a tu cuenta</div>
+        <h1 class="form-title">Iniciá sesión<br>en LuBo</h1>
+        <p class="form-sub">¿No tenés cuenta? <a href="register.html">Registrate gratis</a></p>
+
+        <form>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="tu@email.com">
+          </div>
+
+          <div class="form-group">
+            <div class="password-label-row">
+              <label class="form-label">Contraseña</label>
+              <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+            </div>
+            <input class="form-input error" type="password" placeholder="Tu contraseña">
+            <span class="form-error">Contraseña incorrecta. Intentá de nuevo.</span>
+          </div>
+
+          <div class="checkbox-row" style="margin-bottom:28px">
+            <input class="checkbox-box" type="checkbox" id="remember">
+            <label class="checkbox-label" for="remember">Recordarme en este dispositivo</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="margin-bottom:16px">
+            Ingresar a mi cuenta
+          </button>
+
+          <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">o continuá con</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <button class="social-btn" type="button">
+            <span style="font-weight:600;font-size:14px">G</span> Continuar con Google
+          </button>
+
+        </form>
+
+        <div class="register-cta">
+          <p>¿Es tu primera vez en LuBo?</p>
+          <a href="register.html">Crear cuenta gratis →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

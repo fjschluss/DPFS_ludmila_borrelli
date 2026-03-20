@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+
+  <!-- Silueta de prenda (remera fashion flat simplificada) -->
+  <path
+    d="M16 10 L10 18 L15 20 L15 40 L33 40 L33 20 L38 18 L32 10 C32 10 30 14 24 14 C18 14 16 10 16 10 Z"
+    stroke="#2C2C2A"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+    fill="#F1EFE8"
+  />
+
+  <!-- Línea de cuello -->
+  <path d="M20 10 C20 10 22 13 24 13 C26 13 28 10 28 10" stroke="#9A9890" stroke-width="1" stroke-linecap="round" fill="none"/>
+
+  <!-- Lápiz encima (diagonal, esquina inferior derecha) -->
+  <g transform="translate(30, 28) rotate(-45)">
+    <!-- Cuerpo del lápiz -->
+    <rect x="-3" y="-12" width="6" height="16" rx="1" fill="#D85A30"/>
+    <!-- Goma -->
+    <rect x="-3" y="-14" width="6" height="3" rx="0.5" fill="#FAFAF8" stroke="#D85A30" stroke-width="0.5"/>
+    <!-- Punta -->
+    <path d="M -3 4 L 0 10 L 3 4 Z" fill="#F1EFE8" stroke="#2C2C2A" stroke-width="0.75" stroke-linejoin="round"/>
+    <!-- Punto de mina -->
+    <circle cx="0" cy="10" r="0.8" fill="#2C2C2A"/>
+  </g>
+</svg>

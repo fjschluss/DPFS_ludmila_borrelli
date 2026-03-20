@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+
+  <!-- Fondo Cream -->
+  <rect width="120" height="120" fill="#F1EFE8"/>
+
+  <!-- Borde fino -->
+  <rect x="1" y="1" width="118" height="118" fill="none" stroke="#E0DDD6" stroke-width="1"/>
+
+  <!-- L — Carbón -->
+  <text
+    x="10"
+    y="88"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="80"
+    font-weight="300"
+    fill="#2C2C2A"
+  >L</text>
+
+  <!-- B — Terracota -->
+  <text
+    x="58"
+    y="88"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="80"
+    font-weight="300"
+    fill="#D85A30"
+  >B</text>
+
+  <!-- Línea decorativa inferior -->
+  <line x1="10" y1="98" x2="110" y2="98" stroke="#D85A30" stroke-width="1.5"/>
+</svg>

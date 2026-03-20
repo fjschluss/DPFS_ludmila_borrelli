@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuBo — Recursos de diseño de indumentaria</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 68px);
+    }
+    .hero-left {
+      background: var(--cream);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+    }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 64px; font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--terracota); }
+    .hero-desc {
+      font-size: 14px; color: var(--muted);
+      line-height: 1.8; max-width: 380px;
+      margin-bottom: 40px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-right {
+      background: var(--carbon);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      min-height: 480px;
+    }
+    .hero-img-placeholder {
+      width: 240px; height: 320px;
+      border: 1px dashed rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.3); font-size: 12px;
+      text-align: center;
+    }
+    .hero-caption {
+      position: absolute; bottom: 24px; left: 24px;
+      color: rgba(255,255,255,.4);
+      font-size: 11px; letter-spacing: .1em;
+    }
+
+    /* CATEGORÍAS */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      padding: 32px 24px;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s;
+      text-decoration: none;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cat-card:hover { border-color: var(--terracota); transform: translateY(-2px); }
+    .cat-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 300;
+    }
+    .cat-count { font-size: 11px; color: var(--muted); }
+
+    /* PRODUCTOS GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ABOUT BANNER */
+    .about-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 440px;
+    }
+    .about-img {
+      background: var(--carbon);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-ph {
+      width: 180px; height: 220px;
+      border: 1px dashed rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.3); font-size: 12px;
+    }
+    .about-text {
+      background: var(--cream);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 72px 64px;
+    }
+    .about-eyebrow {
+      font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--terracota); margin-bottom: 16px;
+    }
+    .about-title {
+      font-family: var(--font-display);
+      font-size: 42px; font-weight: 300;
+      line-height: 1.15; margin-bottom: 18px;
+    }
+    .about-desc { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 360px; margin-bottom: 28px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 320px; }
+      .hero-left { padding: 48px 28px; }
+      .hero-title { font-size: 44px; }
+      .categories-grid { grid-template-columns: 1fr 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .about-banner { grid-template-columns: 1fr; }
+      .about-text { padding: 48px 28px; }
+    }
+    @media (max-width: 600px) {
+      .categories-grid { grid-template-columns: 1fr 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Lu<span>Bo</span></a>
+    <div class="nav-links">
+      <a href="productDetail.html">Fichas Técnicas</a>
+      <a href="productDetail.html">Moldes</a>
+      <a href="productDetail.html">Diseños</a>
+      <a href="productDetail.html">Plantillas</a>
+    </div>
+    <div class="nav-actions">
+      <a href="productCart.html" class="nav-cart">
+        🛒 <span class="cart-badge">0</span>
+      </a>
+      <a href="login.html" class="btn btn-ghost">Ingresar</a>
+      <a href="register.html" class="btn btn-primary">Registrarse</a>
+    </div>
+    <div class="nav-mobile-toggle">☰</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Diseño · Técnica · Moda</p>
+      <h1 class="hero-title">
+        Recursos para<br>
+        diseñadores<br>
+        <em>de moda</em>
+      </h1>
+      <p class="hero-desc">
+        Fichas técnicas, moldes, patrones y diseños creados por Ludmila Borrelli.
+        Descargá al instante y usá en tus colecciones.
+      </p>
+      <div class="hero-ctas">
+        <a href="productDetail.html" class="btn btn-primary" style="padding:13px 32px;font-size:13px">Explorar catálogo</a>
+        <a href="#sobre-lubo" class="btn btn-ghost" style="padding:13px 32px;font-size:13px">Conocer a Ludmila</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-placeholder">imagen hero<br>fashion flat / lookbook</div>
+      <span class="hero-caption">Nueva colección primavera–verano 2025</span>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Explorá por categoría</h2>
+      <a href="productDetail.html" class="section-link">Ver todo →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="productDetail.html" class="cat-card">
+        <div class="cat-icon">📐</div>
+        <div class="cat-name">Fichas Técnicas</div>
+        <div class="cat-count">24 productos</div>
+      </a>
+      <a href="productDetail.html" class="cat-card">
+        <div class="cat-icon">✂️</div>
+        <div class="cat-name">Moldes & Patrones</div>
+        <div class="cat-count">18 productos</div>
+      </a>
+      <a href="productDetail.html" class="cat-card">
+        <div class="cat-icon">🎨</div>
+        <div class="cat-name">Diseños & Bocetos</div>
+        <div class="cat-count">31 productos</div>
+      </a>
+      <a href="productDetail.html" class="cat-card">
+        <div class="cat-icon">📄</div>
+        <div class="cat-name">Plantillas</div>
+        <div class="cat-count">12 productos</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section class="section section-cream">
+    <div class="section-header">
+      <h2 class="section-title">Más vendidos</h2>
+      <a href="productDetail.html" class="section-link">Ver catálogo completo →</a>
+    </div>
+    <div class="products-grid">
+      <a href="productDetail.html" class="product-card">
+        <div class="product-card-img">
+          <div class="product-card-img-placeholder">preview del producto</div>
+        </div>
+        <div class="product-card-body">
+          <span class="badge badge-dark">Ficha Técnica</span>
+          <div class="product-card-name">Remera básica oversized</div>
+          <div class="product-card-price">$4.500</div>
+        </div>
+      </a>
+      <a href="productDetail.html" class="product-card">
+        <div class="product-card-img">
+          <div class="product-card-img-placeholder">preview del producto</div>
+        </div>
+        <div class="product-card-body">
+          <span class="badge badge-dark">Molde</span>
+          <div class="product-card-name">Pantalón cargo talle único</div>
+          <div class="product-card-price">$6.200</div>
+        </div>
+      </a>
+      <a href="productDetail.html" class="product-card">
+        <div class="product-card-img">
+          <div class="product-card-img-placeholder">preview del producto</div>
+        </div>
+        <div class="product-card-body">
+          <span class="badge badge-dark">Diseño</span>
+          <div class="product-card-name">Conjunto verano — 8 prendas</div>
+          <div class="product-card-price">$9.800</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE LUDMILA -->
+  <section class="about-banner" id="sobre-lubo">
+    <div class="about-img">
+      <div class="about-img-ph">foto Ludmila</div>
+    </div>
+    <div class="about-text">
+      <p class="about-eyebrow">La diseñadora</p>
+      <h2 class="about-title">Hecho con experiencia<br>real de la industria</h2>
+      <p class="about-desc">
+        Ludmila Borrelli es diseñadora de indumentaria con años de trayectoria en la industria
+        argentina de la moda. Cada recurso en LuBo nace de su experiencia trabajando con marcas,
+        talleres y emprendimientos propios.
+      </p>
+      <a href="#" class="btn btn-primary" style="width:fit-content">Conocer más →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Lu<span>Bo</span></div>
+        <p class="footer-desc">
+          Marketplace de recursos digitales para diseñadores de indumentaria.
+          Creado por Ludmila Borrelli.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Catálogo</div>
+        <a href="productDetail.html">Fichas Técnicas</a>
+        <a href="productDetail.html">Moldes</a>
+        <a href="productDetail.html">Diseños</a>
+        <a href="productDetail.html">Plantillas</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Ayuda</div>
+        <a href="#">Cómo comprar</a>
+        <a href="#">Licencias</a>
+        <a href="#">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">LuBo</div>
+        <a href="#sobre-lubo">Sobre Ludmila</a>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 LuBo. Todos los derechos reservados.</span>
+      <span>Términos · Privacidad</span>
+    </div>
+  </footer>
+
+</body>
+</html>

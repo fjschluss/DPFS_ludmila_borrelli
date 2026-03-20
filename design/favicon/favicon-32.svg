@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+
+  <!-- Fondo Carbón -->
+  <rect width="32" height="32" fill="#2C2C2A"/>
+
+  <!-- L — Blanco -->
+  <text
+    x="1"
+    y="25"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="24"
+    font-weight="300"
+    fill="#FAFAF8"
+  >L</text>
+
+  <!-- B — Terracota -->
+  <text
+    x="16"
+    y="25"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="24"
+    font-weight="300"
+    fill="#D85A30"
+  >B</text>
+
+  <!-- Línea inferior -->
+  <line x1="2" y1="29" x2="30" y2="29" stroke="#D85A30" stroke-width="1"/>
+</svg>

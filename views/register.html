@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta — LuBo</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    body { min-height: 100vh; }
+
+    .page-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* PANEL IZQUIERDO */
+    .brand-panel {
+      background: var(--carbon);
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      position: sticky; top: 0;
+      height: 100vh;
+    }
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 30px; font-weight: 300;
+      letter-spacing: .14em; color: white;
+    }
+    .brand-logo span { color: var(--terracota); }
+    .brand-content {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; gap: 32px;
+    }
+    .brand-tagline {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 300;
+      color: white; line-height: 1.05;
+    }
+    .brand-tagline em { font-style: italic; color: var(--terracota); }
+    .brand-desc {
+      font-size: 13px; color: rgba(255,255,255,.5);
+      line-height: 1.8; max-width: 340px;
+    }
+    .brand-benefits { display: flex; flex-direction: column; gap: 14px; }
+    .benefit {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px; color: rgba(255,255,255,.7);
+    }
+    .benefit-dot {
+      width: 6px; height: 6px;
+      background: var(--terracota); border-radius: 50; flex-shrink: 0;
+    }
+    .brand-footer { font-size: 11px; color: rgba(255,255,255,.25); }
+
+    /* PANEL FORMULARIO */
+    .form-panel {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 64px 72px;
+      overflow-y: auto;
+    }
+    .form-box { width: 100%; max-width: 480px; }
+    .form-eyebrow {
+      font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--terracota); margin-bottom: 12px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 38px; font-weight: 300;
+      line-height: 1.1; margin-bottom: 8px;
+    }
+    .form-sub {
+      font-size: 13px; color: var(--muted); margin-bottom: 36px;
+    }
+    .form-sub a { color: var(--terracota); }
+
+    /* TIPO DE PERFIL */
+    .profile-options {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 20px;
+    }
+    .profile-opt {
+      border: 1px solid var(--border);
+      padding: 14px; cursor: pointer;
+      display: flex; gap: 10px; align-items: flex-start;
+      transition: border-color .2s, background .2s;
+    }
+    .profile-opt:hover { border-color: var(--carbon); }
+    .profile-opt.selected { border-color: var(--carbon); background: var(--cream); }
+    .profile-radio {
+      width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px;
+      border: 1px solid var(--border); border-radius: 50%;
+      transition: background .2s, border-color .2s;
+    }
+    .profile-opt.selected .profile-radio {
+      background: var(--carbon); border-color: var(--carbon);
+    }
+    .profile-opt-label { font-size: 12px; font-weight: 500; }
+    .profile-opt-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* SOCIAL */
+    .social-btn {
+      width: 100%; padding: 12px; border: 1px solid var(--border);
+      background: none; font-family: var(--font-body); font-size: 12px;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 10px; color: var(--carbon);
+      letter-spacing: .04em; margin-bottom: 10px;
+      transition: border-color .2s;
+    }
+    .social-btn:hover { border-color: var(--carbon); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page-split { grid-template-columns: 1fr; }
+      .brand-panel { display: none; }
+      .form-panel { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-split">
+
+    <!-- PANEL MARCA -->
+    <div class="brand-panel">
+      <a href="index.html" class="brand-logo">Lu<span>Bo</span></a>
+      <div class="brand-content">
+        <h1 class="brand-tagline">Todo lo que necesita<br>tu <em>próxima colección</em></h1>
+        <p class="brand-desc">Recursos digitales profesionales de indumentaria. Acceso inmediato, licencia comercial incluida.</p>
+        <div class="brand-benefits">
+          <div class="benefit"><span class="benefit-dot"></span>Descarga inmediata de tus compras</div>
+          <div class="benefit"><span class="benefit-dot"></span>Historial de pedidos en tu perfil</div>
+          <div class="benefit"><span class="benefit-dot"></span>Lista de deseos y favoritos</div>
+          <div class="benefit"><span class="benefit-dot"></span>Soporte prioritario por email</div>
+          <div class="benefit"><span class="benefit-dot"></span>Acceso a recursos gratuitos</div>
+        </div>
+      </div>
+      <div class="brand-footer">© 2025 LuBo — Ludmila Borrelli</div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="form-panel">
+      <div class="form-box">
+        <div class="form-eyebrow">Nuevo usuario</div>
+        <h2 class="form-title">Crear cuenta<br>en LuBo</h2>
+        <p class="form-sub">¿Ya tenés cuenta? <a href="login.html">Iniciá sesión aquí</a></p>
+
+        <form>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input class="form-input" type="text" placeholder="Lucía">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input class="form-input" type="text" placeholder="González">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="tu@email.com">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Contraseña</label>
+              <input class="form-input" type="password" placeholder="Mínimo 8 caracteres">
+              <span class="form-hint">Mínimo 8 caracteres</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar contraseña</label>
+              <input class="form-input error" type="password" placeholder="Repetí la contraseña">
+              <span class="form-error">Las contraseñas no coinciden</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="margin-bottom:10px">Soy principalmente…</label>
+            <div class="profile-options">
+              <div class="profile-opt selected">
+                <div class="profile-radio"></div>
+                <div>
+                  <div class="profile-opt-label">Diseñadora/or</div>
+                  <div class="profile-opt-desc">Trabajo con colecciones propias</div>
+                </div>
+              </div>
+              <div class="profile-opt">
+                <div class="profile-radio"></div>
+                <div>
+                  <div class="profile-opt-label">Estudiante</div>
+                  <div class="profile-opt-desc">Estudio diseño de indumentaria</div>
+                </div>
+              </div>
+              <div class="profile-opt">
+                <div class="profile-radio"></div>
+                <div>
+                  <div class="profile-opt-label">Emprendimiento</div>
+                  <div class="profile-opt-desc">Tengo una marca de ropa</div>
+                </div>
+              </div>
+              <div class="profile-opt">
+                <div class="profile-radio"></div>
+                <div>
+                  <div class="profile-opt-label">Taller / Fábrica</div>
+                  <div class="profile-opt-desc">Manufactura para terceros</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input class="checkbox-box" type="checkbox" id="terms">
+            <label class="checkbox-label" for="terms">
+              Acepto los <a href="#">Términos de uso</a> y la <a href="#">Política de privacidad</a> de LuBo
+            </label>
+          </div>
+          <div class="checkbox-row">
+            <input class="checkbox-box" type="checkbox" id="newsletter">
+            <label class="checkbox-label" for="newsletter">
+              Quiero recibir novedades, nuevos recursos y descuentos exclusivos por email
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="margin-bottom:16px">
+            Crear mi cuenta
+          </button>
+
+          <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">o registrate con</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <button class="social-btn" type="button">
+            <span style="font-weight:600;font-size:14px">G</span> Continuar con Google
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
